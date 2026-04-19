@@ -36,8 +36,9 @@ except Exception:
 PY
 )
   if [ -n "$IP" ] && [ "$IP" != "10.42.1.1" ]; then
-    TITLE=$("$PYTHON_BIN" -c "import urllib.parse;print(urllib.parse.quote('vpswifi 已联网'))")
+    TITLE=$("$PYTHON_BIN" -c "import urllib.parse;print(urllib.parse.quote('vpswifi 已联网', safe=''))")
     BODY_TEXT="SSID:${SSID}
+后台 IP：${IP}
 后台管理：http://${IP}"
     if [ "$XRAY_STATE" = "active" ] && [ -n "$XRAY_PORT" ]; then
       BODY_TEXT="${BODY_TEXT}
@@ -49,7 +50,7 @@ Xray：运行中（端口 ${XRAY_PORT}）"
     fi
     BODY_TEXT="${BODY_TEXT}
 后台可查看二维码"
-    BODY=$("$PYTHON_BIN" -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$BODY_TEXT")
+    BODY=$("$PYTHON_BIN" -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe=''))" "$BODY_TEXT")
     curl -sS --max-time 10 "${BARK_SERVER%/}/${BARK_KEY}/${TITLE}/${BODY}" > /tmp/bark.log 2>&1
     echo "bark sent: $IP"
     exit 0

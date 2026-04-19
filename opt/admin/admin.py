@@ -389,15 +389,6 @@ def test_bark(server, key):
     return sh(f'curl -sS --max-time 8 "{url}/{title}/{body}"')
 
 
-def modem_reset():
-    def worker():
-        run(["mmcli", "-m", "0", "--disable"], timeout=15)
-        threading.Event().wait(5)
-        run(["mmcli", "-m", "0", "--enable"], timeout=15)
-
-    threading.Thread(target=worker, daemon=True).start()
-
-
 def connection_exists(name):
     result = run(["nmcli", "-t", "-f", "NAME", "c", "show"], timeout=10)
     if result is None or result.returncode != 0:
@@ -688,7 +679,7 @@ async function connectWifi(){{
 async function saveBark(){{
   const url=document.getElementById('bark-url').value.trim();
   let server='https://api.day.app',key='';
-  const m=url.match(/^(https?:\/\/[^/]+)\/([A-Za-z0-9_\-]+)\/?/);
+const m=url.match(/^(https?:\\/\\/[^/]+)\\/([A-Za-z0-9_\\-]+)\\/?/);
   if(m){{server=m[1];key=m[2];}}else{{key=url;}}
   const r=await fetch('/api/bark',{{method:'POST',headers:{{'Content-Type':'application/json'}},
     body:JSON.stringify({{server,key}})}});

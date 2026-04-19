@@ -195,7 +195,6 @@ http://192.168.3.20/
 
 ```text
 install.sh
-sms_forwarder.sh
 opt/
   admin/
     admin.py
@@ -203,7 +202,6 @@ opt/
     bark-notify.sh
     cp-setup.sh
     cp-teardown.sh
-    modem-watchdog.sh
     portal.py
     provision-watchdog.sh
 etc/
@@ -214,9 +212,7 @@ etc/
     admin-panel.service
     bark-notify.service
     captive-portal.service
-    modem-watchdog.service
     provision-watchdog.service
-    sms-forward.service
 ```
 
 其中：
