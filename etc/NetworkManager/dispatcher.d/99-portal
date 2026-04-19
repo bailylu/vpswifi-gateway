@@ -1,0 +1,30 @@
+#!/bin/bash
+IFACE="$1"
+ACTION="$2"
+AP_NAME="vpswifi"
+CURRENT_CON="$(nmcli -g GENERAL.CONNECTION device show wlan0 2>/dev/null | sed -n '1p')"
+
+[ "$IFACE" = "wlan0" ] || exit 0
+
+case "$IFACE:$ACTION" in
+  wlan0:up|wlan0:dhcp4-change|wlan0:connectivity-change|wlan0:reapply)
+    if [ "$CURRENT_CON" = "$AP_NAME" ]; then
+      sleep 1
+      systemctl stop admin-panel.service 2>/dev/null
+      systemctl start captive-portal.service
+    elif [ -n "$CURRENT_CON" ]; then
+      systemctl stop captive-portal.service 2>/dev/null
+      systemctl start admin-panel.service
+      systemctl restart bark-notify.service
+    fi
+    ;;
+  wlan0:down|wlan0:pre-down)
+    if [ "$CURRENT_CON" = "$AP_NAME" ]; then
+      systemctl stop captive-portal.service 2>/dev/null
+    else
+      systemctl stop admin-panel.service 2>/dev/null
+    fi
+    ;;
+esac
+
+exit 0
